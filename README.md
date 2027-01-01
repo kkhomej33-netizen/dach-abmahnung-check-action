@@ -3,6 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+ Stdlib Only](https://img.shields.io/badge/dependencies-0-2ea44f)](src/dach_abmahnung_check/scanner.py)
 [![Webhooks](https://img.shields.io/badge/alerts-Slack%20%7C%20Discord%20%7C%20Feishu%20%7C%20DingTalk%20%7C%20WeCom-brightgreen)](#webhook-alerts--ssrf-protection)
+[![Empirical Study](https://img.shields.io/badge/NOCTUA%20Open%20Index-DACH%20Compliance%20Audit-0f766e)](https://kkhomej33-netizen.github.io/noctua-open-index/studies/dach-abmahnung-compliance-audit.html)
+[![Official MCP Registry (8)](https://img.shields.io/badge/Official%20MCP%20Registry-8%20Live%20Servers-1d4ed8)](https://kkhomej33-netizen.github.io/noctua-open-index/ecosystem.html)
+[![noctua-b2b-mcp](https://img.shields.io/badge/MCP%20Toolkit-noctua--b2b--mcp-7c3aed)](https://github.com/kkhomej33-netizen/noctua-b2b-mcp)
 
 > **Strict Legal Boundary / 严格法律边界声明**
 > This open-source CLI & GitHub Action provides automated **static-HTML technical regression monitoring** only. It is **NOT a German law firm**, does **NOT** constitute legal advice under Germany's Legal Services Act (**RDG**, *keine Rechtsberatung*), and provides **NO** indemnity, legal defense, or warranty against warning letters (*Abmahnungen*).
