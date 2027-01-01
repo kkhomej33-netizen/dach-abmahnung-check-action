@@ -1,0 +1,65 @@
+name: "DACH Abmahnung Compliance Check"
+description: "Zero-dependency static-HTML check for § 356a BGB withdrawal button, retired EU ODR links, § 5 TMG/DDG & Google Fonts."
+author: "Noctua Data"
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  target_urls:
+    description: "Comma or newline separated DACH storefront URLs to scan."
+    required: true
+  fail_on:
+    description: "Minimum severity that fails the CI step: critical | warning | never"
+    required: false
+    default: "critical"
+  output_format:
+    description: "Output format: markdown | json"
+    required: false
+    default: "markdown"
+  report_output_path:
+    description: "Optional file path to save the scan report."
+    required: false
+    default: ""
+  webhook_url:
+    description: "Optional HTTPS webhook URL (Slack / Discord / Feishu / DingTalk / WeCom)."
+    required: false
+    default: ""
+  webhook_platform:
+    description: "Webhook channel: auto | slack | discord | feishu | dingtalk | wecom"
+    required: false
+    default: "auto"
+  webhook_secret:
+    description: "Optional signing secret for Feishu or DingTalk bots."
+    required: false
+    default: ""
+  request_timeout_sec:
+    description: "Per-request HTTP timeout in seconds."
+    required: false
+    default: "10"
+  dry_run:
+    description: "Print formatted webhook JSON without posting (true/false)."
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run DACH static-HTML compliance check
+      shell: bash
+      env:
+        TARGET_URLS: ${{ inputs.target_urls }}
+        FAIL_ON: ${{ inputs.fail_on }}
+        OUTPUT_FORMAT: ${{ inputs.output_format }}
+        REPORT_OUTPUT_PATH: ${{ inputs.report_output_path }}
+        WEBHOOK_URL: ${{ inputs.webhook_url }}
+        WEBHOOK_PLATFORM: ${{ inputs.webhook_platform }}
+        WEBHOOK_SECRET: ${{ inputs.webhook_secret }}
+        REQUEST_TIMEOUT_SEC: ${{ inputs.request_timeout_sec }}
+        DRY_RUN: ${{ inputs.dry_run }}
+      run: python3 "${{ github.action_path }}/scripts/check_dach.py"

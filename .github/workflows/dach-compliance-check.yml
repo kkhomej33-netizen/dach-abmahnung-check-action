@@ -1,0 +1,65 @@
+name: DACH Storefront Theme Compliance Check
+
+on:
+  push:
+    paths:
+      - "sections/**"
+      - "templates/**"
+      - "layout/**"
+      - "snippets/**"
+      - "assets/**"
+      - "themes/**"
+  pull_request:
+    paths:
+      - "sections/**"
+      - "templates/**"
+      - "layout/**"
+      - "snippets/**"
+      - "assets/**"
+      - "themes/**"
+  schedule:
+    # 每日 UTC 06:30 自动执行一次 DACH 德语站回归巡检
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+    inputs:
+      target_urls:
+        description: "Comma-separated DACH storefront URLs (overrides TARGET_URLS)"
+        required: false
+        default: ""
+      fail_on:
+        description: "CI exit gate: critical | warning | never"
+        required: false
+        default: "critical"
+      dry_run:
+        description: "Print webhook payload without sending POST (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  dach-compliance-check:
+    if: github.event_name == 'workflow_dispatch' || vars.TARGET_URLS != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib only)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run DACH Abmahnung regression check
+        env:
+          TARGET_URLS: ${{ github.event.inputs.target_urls || vars.TARGET_URLS || 'https://shop.example.de' }}
+          FAIL_ON: ${{ github.event.inputs.fail_on || vars.FAIL_ON || 'critical' }}
+          OUTPUT_FORMAT: ${{ vars.OUTPUT_FORMAT || 'markdown' }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          WEBHOOK_PLATFORM: ${{ vars.WEBHOOK_PLATFORM || 'auto' }}
+          WEBHOOK_SECRET: ${{ secrets.WEBHOOK_SECRET }}
+          REQUEST_TIMEOUT_SEC: ${{ vars.REQUEST_TIMEOUT_SEC || '10' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python3 scripts/check_dach.py

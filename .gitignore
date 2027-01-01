@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+reports/
+*.json.tmp
+.DS_Store
